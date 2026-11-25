@@ -360,11 +360,11 @@ dry-run 时会以 `[pending diff]` 展示规划：
 
 | 服务商 | TRANSLATOR_BASE_URL | TRANSLATOR_MODEL 示例 |
 |---|---|---|
-| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
-| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` |
-| 通义千问（DashScope 兼容模式） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` |
-| 智谱 BigModel | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` |
-| 火山方舟 | `https://ark.cn-beijing.volces.com/api/v3` | `ep-xxxxxxxx` |
+| OpenAI | `https://api.openai.com/v1` | `gpt-luna` |
+| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-flash` |
+| 通义千问（DashScope 兼容模式） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-flash` |
+| 智谱 BigModel | `https://open.bigmodel.cn/api/paas/v4` | `glm-flash` |
+| 火山方舟 | `https://ark.cn-beijing.volces.com/api/v3` | `doubao-seed-lite` |
 
 ## 开发
 
