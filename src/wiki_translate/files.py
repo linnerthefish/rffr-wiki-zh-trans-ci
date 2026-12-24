@@ -14,7 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-import httpx2 as httpx
+import httpx2
 from tenacity import (
     retry,
     retry_if_exception_type,
@@ -33,7 +33,7 @@ _HTTP_RETRY = retry(
     reraise=True,
     stop=stop_after_attempt(3),
     wait=wait_exponential(multiplier=1, min=2, max=15),
-    retry=retry_if_exception_type((httpx.TransportError, httpx.HTTPStatusError)),
+    retry=retry_if_exception_type((httpx2.TransportError, httpx2.HTTPStatusError)),
 )
 
 
@@ -362,7 +362,7 @@ def _list_source_files(client: FandomClient, limit: int = 0) -> list[dict[str, A
 
 
 @_HTTP_RETRY
-def _download(client: httpx.Client, url: str) -> bytes:
+def _download(client: httpx2.Client, url: str) -> bytes:
     resp = client.get(url, timeout=120.0)
     resp.raise_for_status()
     return resp.content

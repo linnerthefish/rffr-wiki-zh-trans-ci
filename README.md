@@ -1,6 +1,6 @@
 # Wiki AI 翻译流水线
 
-通过 GitHub Actions 定时拉取 Wiki 页面，调用 OpenAI 兼容 API 翻译为目标语言，并可选自动推送回任意 wiki。基于 **uv + httpx + openai SDK + python-dotenv + tenacity** 构建。
+通过 GitHub Actions 定时拉取 Wiki 页面，调用 OpenAI 兼容 API 翻译为目标语言，并可选自动推送回任意 wiki。基于 **uv + httpx2 + openai SDK + python-dotenv + tenacity** 构建。
 
 ## 目录结构
 
@@ -10,7 +10,7 @@
 ├── src/wiki_translate/                 # 主包
 │   ├── cli.py                          # 命令行入口
 │   ├── config.py                       # .env 加载 + 强类型 dataclass
-│   ├── fandom.py                       # MediaWiki API 客户端 / Publisher（httpx）
+│   ├── fandom.py                       # MediaWiki API 客户端 / Publisher（httpx2）
 │   ├── translator.py                   # OpenAI SDK 封装（带 tenacity 重试）
 │   ├── fetch.py                        # 阶段一：拉取源 wiki → cache + manifest
 │   ├── pipeline.py                     # 阶段二：process（翻译/复制）+ merge-state + 复用辅助
@@ -41,7 +41,7 @@
 | 关注点   | 选型                       | 原因                                                       |
 | -------- | -------------------------- | ---------------------------------------------------------- |
 | 包管理   | **uv**                     | 极快、原生支持 PEP 621、自带锁文件                         |
-| HTTP     | **httpx**                  | 同步/异步统一 API、HTTP/2、context manager 原生            |
+| HTTP     | **httpx2**                 | 同步/异步统一 API、HTTP/2、context manager 原生            |
 | LLM      | **openai SDK**             | 官方维护、自动适配 OpenAI 兼容端点（DeepSeek、火山方舟等） |
 | .env     | **python-dotenv**          | 业界标准                                                   |
 | 重试     | **tenacity**               | 声明式退避策略，比手写循环可读                             |

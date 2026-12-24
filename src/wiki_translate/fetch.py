@@ -15,7 +15,7 @@ import logging
 import time
 from pathlib import Path
 
-import httpx2 as httpx
+import httpx2
 
 from .config import AppConfig
 from .fandom import FandomClient
@@ -123,9 +123,9 @@ def _fetch_files(
     items: list[dict] = []
     changed = skipped = invalid = 0
 
-    download_client: httpx.Client | None = None
+    download_client: httpx2.Client | None = None
     if not dry_run:
-        download_client = httpx.Client(
+        download_client = httpx2.Client(
             headers={"User-Agent": cfg.wiki.user_agent},
             follow_redirects=True,
         )

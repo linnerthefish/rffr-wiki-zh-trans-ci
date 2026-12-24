@@ -1,11 +1,11 @@
-"""MediaWiki API 客户端：抓取 + 推送。基于 httpx 实现。"""
+"""MediaWiki API 客户端：抓取 + 推送。基于 httpx2 实现。"""
 
 from __future__ import annotations
 
 import logging
 from typing import Any
 
-import httpx2 as httpx
+import httpx2
 from tenacity import (
     retry,
     retry_if_exception_type,
@@ -22,7 +22,7 @@ _HTTP_RETRY = retry(
     reraise=True,
     stop=stop_after_attempt(3),
     wait=wait_exponential(multiplier=1, min=2, max=15),
-    retry=retry_if_exception_type((httpx.TransportError, httpx.HTTPStatusError)),
+    retry=retry_if_exception_type((httpx2.TransportError, httpx2.HTTPStatusError)),
 )
 
 
@@ -41,7 +41,7 @@ class FandomClient:
 
     def __init__(self, api_url: str, user_agent: str, timeout: float = 30.0) -> None:
         self.api_url = api_url
-        self.client = httpx.Client(
+        self.client = httpx2.Client(
             headers={"User-Agent": user_agent},
             timeout=timeout,
             follow_redirects=True,
@@ -148,7 +148,7 @@ class FandomPublisher:
 
     def __init__(self, cfg: PublishConfig, user_agent: str, timeout: float = 60.0) -> None:
         self.cfg = cfg
-        self.client = httpx.Client(
+        self.client = httpx2.Client(
             headers={"User-Agent": user_agent},
             timeout=timeout,
             follow_redirects=True,
