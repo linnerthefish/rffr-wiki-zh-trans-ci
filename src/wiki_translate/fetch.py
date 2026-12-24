@@ -15,7 +15,7 @@ import logging
 import time
 from pathlib import Path
 
-import httpx
+import httpx2 as httpx
 
 from .config import AppConfig
 from .fandom import FandomClient

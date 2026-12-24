@@ -3,9 +3,9 @@ name = "wiki-translate-ci"
 version = "1.0.0"
 description = "AI translation pipeline for Wiki via GitHub Actions"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
-    "httpx>=0.28.1",
+    "httpx2>=2.18.2",
     "openai>=2.38.0",
     "pillow>=12.3.0",
     "python-dotenv>=1.2.2",
@@ -24,13 +24,13 @@ packages = ["src/wiki_translate"]
 
 [dependency-groups]
 dev = [
-    "ruff>=0.15.14",
-    "pytest>=9.0.3",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8"
 ]
 
 [tool.ruff]
 line-length = 100
-target-version = "py314"
+target-version = "py315"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
