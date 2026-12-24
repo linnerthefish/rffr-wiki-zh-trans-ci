@@ -1,4 +1,5 @@
 """命名空间相关辅助函数测试。"""
+
 from __future__ import annotations
 
 from wiki_translate.translator import _namespace_hint
@@ -22,7 +23,7 @@ def test_title_to_path_category():
 
 
 def test_title_to_path_with_invalid_chars():
-    ns, base = title_to_path('Template:Bad<name>?')
+    ns, base = title_to_path("Template:Bad<name>?")
     assert ns == "Template"
     assert "<" not in base and ">" not in base and "?" not in base
 
@@ -50,7 +51,7 @@ def test_title_to_path_namespace_case_and_underscore_insensitive():
 
 
 def test_title_to_path_colon_with_empty_base_is_main():
-    """"Foo:" 没有实际页面名，不该被拆成空 basename。"""
+    """ "Foo:" 没有实际页面名，不该被拆成空 basename。"""
     ns, base = title_to_path("Weird:")
     assert ns == ""
     assert base == "Weird_"

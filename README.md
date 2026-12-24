@@ -38,14 +38,14 @@
 
 ## 技术栈
 
-| 关注点 | 选型 | 原因 |
-|---|---|---|
-| 包管理 | **uv** | 极快、原生支持 PEP 621、自带锁文件 |
-| HTTP | **httpx** | 同步/异步统一 API、HTTP/2、context manager 原生 |
-| LLM | **openai SDK ≥ 1.40** | 官方维护、自动适配 OpenAI 兼容端点（DeepSeek、火山方舟等） |
-| .env | **python-dotenv** | 业界标准 |
-| 重试 | **tenacity** | 声明式退避策略，比手写循环可读 |
-| 项目布局 | **src layout + hatchling** | 现代 PEP 标准，避免 import 路径污染 |
+| 关注点   | 选型                       | 原因                                                       |
+| -------- | -------------------------- | ---------------------------------------------------------- |
+| 包管理   | **uv**                     | 极快、原生支持 PEP 621、自带锁文件                         |
+| HTTP     | **httpx**                  | 同步/异步统一 API、HTTP/2、context manager 原生            |
+| LLM      | **openai SDK**             | 官方维护、自动适配 OpenAI 兼容端点（DeepSeek、火山方舟等） |
+| .env     | **python-dotenv**          | 业界标准                                                   |
+| 重试     | **tenacity**               | 声明式退避策略，比手写循环可读                             |
+| 项目布局 | **src layout + hatchling** | 现代 PEP 标准，避免 import 路径污染                        |
 
 ## 快速开始
 
@@ -70,13 +70,13 @@ uv run wiki-translate --env .env
 
 CLI 参数：
 
-| 参数 | 默认 | 说明 |
-|---|---|---|
-| `--env` | `.env` | 环境变量配置文件 |
-| `--mode` | `all` | `fetch` / `process` / `upload` / `merge-state` / `all` |
-| `--force` | off | 忽略 state 强制重新处理/推送 |
-| `--dry-run` | off | 仅枚举与比对，不调用 LLM、不修改 wiki、不写文件 |
-| `--log-level` | `INFO` | `DEBUG` / `INFO` / `WARNING` / `ERROR` |
+| 参数          | 默认   | 说明                                                   |
+| ------------- | ------ | ------------------------------------------------------ |
+| `--env`       | `.env` | 环境变量配置文件                                       |
+| `--mode`      | `all`  | `fetch` / `process` / `upload` / `merge-state` / `all` |
+| `--force`     | off    | 忽略 state 强制重新处理/推送                           |
+| `--dry-run`   | off    | 仅枚举与比对，不调用 LLM、不修改 wiki、不写文件        |
+| `--log-level` | `INFO` | `DEBUG` / `INFO` / `WARNING` / `ERROR`                 |
 
 三阶段说明：
 
@@ -87,36 +87,36 @@ CLI 参数：
 
 ## 配置项一览（.env）
 
-| 键 | 含义 | 示例 |
-|---|---|---|
-| `WIKI_API_URL` | 源 wiki 的 api.php | `https://xxx.fandom.com/api.php` |
-| `WIKI_SOURCE_LANG` / `WIKI_TARGET_LANG` | 源/目标语言代码 | `en` / `zh` |
-| `WIKI_NAMESPACES` | 命名空间，逗号分隔 | `0,10,14` |
-| `WIKI_CATEGORY` | 抓取某分类下的页面 | `Characters` |
-| `WIKI_PAGE_LIST` | 固定页面列表，逗号分隔 | `Home,Rules` |
-| `WIKI_ALL_PAGES` | 是否遍历整个 wiki | `true` |
-| `WIKI_FILTER_REDIRECTS` | `nonredirects` / `redirects` / `all` | `nonredirects` |
-| `WIKI_MAX_PAGES` | 抓取上限，0=不限 | `0` |
-| `WIKI_SLEEP_BETWEEN` | 每页之间间隔（秒） | `0.3` |
-| `WIKI_USER_AGENT` | 自定义 UA，建议带联系方式 | `MyBot/1.0 (contact: ...)` |
-| `TRANSLATOR_BASE_URL` / `OPENAI_BASE_URL` | LLM 端点 | `https://api.openai.com/v1` |
-| `TRANSLATOR_MODEL` / `OPENAI_MODEL` | 模型名 | `gpt-4o-mini` |
-| `OPENAI_API_KEY` | 密钥（建议走真实环境变量） | `sk-...` |
-| `TRANSLATOR_TEMPERATURE` / `TRANSLATOR_MAX_TOKENS` | 采样参数 | `0.2` / `4096` |
-| `TRANSLATOR_CHUNK_CHARS` | 长页面切块阈值 | `3500` |
-| `TRANSLATOR_RETRY` / `TRANSLATOR_RETRY_DELAY` | 调用失败重试次数与退避 | `3` / `5` |
-| `TRANSLATOR_SYSTEM_PROMPT_FILE` | system prompt 文件路径 | `prompts/system.txt` |
-| `TRANSLATOR_SYSTEM_PROMPT` | 直接用字符串覆盖（高优先级） | |
-| `OUTPUT_DIR` / `OUTPUT_STATE_FILE` | 输出目录与 state 文件 | `output` / `state.json` |
-| `PUBLISH_ENABLED` | 是否启用推送 | `false` |
-| `PUBLISH_API_URL` | 目标 wiki 的 api.php | |
-| `PUBLISH_SUMMARY` | edit summary | `AI 自动翻译同步` |
-| `PUBLISH_BOT_FLAG` / `PUBLISH_MINOR` | 是否标记为 bot/minor | `true` / `false` |
-| `PUBLISH_SLEEP_BETWEEN` | 每次 edit 间隔 | `1.0` |
-| `PUBLISH_TITLE_PREFIX` / `PUBLISH_TITLE_SUFFIX` | 标题前后缀 | |
-| `PUBLISH_TITLE_MAP` | 显式标题映射（JSON） | `{"Home":"首页"}` |
-| `FANDOM_BOT_USER` / `FANDOM_BOT_PASSWORD` | BotPassword 凭据 | 走 GitHub Secrets |
-| `MAX_PAGES_PER_RUN` | 单次运行最多处理多少页 | `0` |
+| 键                                                 | 含义                                 | 示例                             |
+| -------------------------------------------------- | ------------------------------------ | -------------------------------- |
+| `WIKI_API_URL`                                     | 源 wiki 的 api.php                   | `https://xxx.fandom.com/api.php` |
+| `WIKI_SOURCE_LANG` / `WIKI_TARGET_LANG`            | 源/目标语言代码                      | `en` / `zh`                      |
+| `WIKI_NAMESPACES`                                  | 命名空间，逗号分隔                   | `0,10,14`                        |
+| `WIKI_CATEGORY`                                    | 抓取某分类下的页面                   | `Characters`                     |
+| `WIKI_PAGE_LIST`                                   | 固定页面列表，逗号分隔               | `Home,Rules`                     |
+| `WIKI_ALL_PAGES`                                   | 是否遍历整个 wiki                    | `true`                           |
+| `WIKI_FILTER_REDIRECTS`                            | `nonredirects` / `redirects` / `all` | `nonredirects`                   |
+| `WIKI_MAX_PAGES`                                   | 抓取上限，0=不限                     | `0`                              |
+| `WIKI_SLEEP_BETWEEN`                               | 每页之间间隔（秒）                   | `0.3`                            |
+| `WIKI_USER_AGENT`                                  | 自定义 UA，建议带联系方式            | `MyBot/1.0 (contact: ...)`       |
+| `TRANSLATOR_BASE_URL` / `OPENAI_BASE_URL`          | LLM 端点                             | `https://api.openai.com/v1`      |
+| `TRANSLATOR_MODEL` / `OPENAI_MODEL`                | 模型名                               | `gpt-4o-mini`                    |
+| `OPENAI_API_KEY`                                   | 密钥（建议走真实环境变量）           | `sk-...`                         |
+| `TRANSLATOR_TEMPERATURE` / `TRANSLATOR_MAX_TOKENS` | 采样参数                             | `0.2` / `4096`                   |
+| `TRANSLATOR_CHUNK_CHARS`                           | 长页面切块阈值                       | `3500`                           |
+| `TRANSLATOR_RETRY` / `TRANSLATOR_RETRY_DELAY`      | 调用失败重试次数与退避               | `3` / `5`                        |
+| `TRANSLATOR_SYSTEM_PROMPT_FILE`                    | system prompt 文件路径               | `prompts/system.txt`             |
+| `TRANSLATOR_SYSTEM_PROMPT`                         | 直接用字符串覆盖（高优先级）         |                                  |
+| `OUTPUT_DIR` / `OUTPUT_STATE_FILE`                 | 输出目录与 state 文件                | `output` / `state.json`          |
+| `PUBLISH_ENABLED`                                  | 是否启用推送                         | `false`                          |
+| `PUBLISH_API_URL`                                  | 目标 wiki 的 api.php                 |                                  |
+| `PUBLISH_SUMMARY`                                  | edit summary                         | `AI 自动翻译同步`                |
+| `PUBLISH_BOT_FLAG` / `PUBLISH_MINOR`               | 是否标记为 bot/minor                 | `true` / `false`                 |
+| `PUBLISH_SLEEP_BETWEEN`                            | 每次 edit 间隔                       | `1.0`                            |
+| `PUBLISH_TITLE_PREFIX` / `PUBLISH_TITLE_SUFFIX`    | 标题前后缀                           |                                  |
+| `PUBLISH_TITLE_MAP`                                | 显式标题映射（JSON）                 | `{"Home":"首页"}`                |
+| `FANDOM_BOT_USER` / `FANDOM_BOT_PASSWORD`          | BotPassword 凭据                     | 走 GitHub Secrets                |
+| `MAX_PAGES_PER_RUN`                                | 单次运行最多处理多少页               | `0`                              |
 
 > 列表用 **逗号** 分隔；字典用 **JSON 字符串**；多行 prompt 放到独立文件并用 `*_FILE` 引用。
 
@@ -193,13 +193,13 @@ uv run wiki-translate --env .env --mode all
 setup ─► fetch ─► process (matrix: shard 0..N-1) ─► merge ─► upload
 ```
 
-| Job | 阶段 | 作用 | 何时运行 |
-|---|---|---|---|
-| `setup` | — | 跑一次 `ruff check` + `pytest`，计算分片矩阵与各阶段开关 | 总是 |
-| `fetch` | 拉取 | 单 job 集中读源 wiki（页面/文件/系统消息），产出 `manifest.json` + `cache/` | `mode=fetch/all` |
+| Job       | 阶段 | 作用                                                                         | 何时运行           |
+| --------- | ---- | ---------------------------------------------------------------------------- | ------------------ |
+| `setup`   | —    | 跑一次 `ruff check` + `pytest`，计算分片矩阵与各阶段开关                     | 总是               |
+| `fetch`   | 拉取 | 单 job 集中读源 wiki（页面/文件/系统消息），产出 `manifest.json` + `cache/`  | `mode=fetch/all`   |
 | `process` | 处理 | `strategy.matrix` 按 `shard_total` 并行，只做 LLM 翻译/代码复制，无 wiki API | `mode=process/all` |
-| `merge` | 汇总 | 合并各分片 `output/cache/state delta`，统一 commit & push | 非 dry-run |
-| `upload` | 上传 | 单 job 顺序推送页面/系统消息/文件到目标 wiki，集中控制频率 | `mode=upload/all` |
+| `merge`   | 汇总 | 合并各分片 `output/cache/state delta`，统一 commit & push                    | 非 dry-run         |
+| `upload`  | 上传 | 单 job 顺序推送页面/系统消息/文件到目标 wiki，集中控制频率                   | `mode=upload/all`  |
 
 设计要点：
 
@@ -211,11 +211,11 @@ setup ─► fetch ─► process (matrix: shard 0..N-1) ─► merge ─► upl
 
 fetch 阶段按标题给每个页面打 `action` 标签，process 阶段据此分流：
 
-| 类型 | 命名空间 | action |
-|---|---|---|
-| 主条目 / 模板（`Template:`）/ 分类（`Category:`） | 0 / 10 / 14 | `translate`（走 LLM） |
-| Lua 模块（`Module:`） | 828 | `copy`（原样复制，代码不翻译） |
-| 站点脚本/样式（`.css` / `.js` / `.json`） | — | `copy` |
+| 类型                                              | 命名空间    | action                         |
+| ------------------------------------------------- | ----------- | ------------------------------ |
+| 主条目 / 模板（`Template:`）/ 分类（`Category:`） | 0 / 10 / 14 | `translate`（走 LLM）          |
+| Lua 模块（`Module:`）                             | 828         | `copy`（原样复制，代码不翻译） |
+| 站点脚本/样式（`.css` / `.js` / `.json`）         | —           | `copy`                         |
 
 命名空间由 `.env` 的 `WIKI_NAMESPACES` 控制（如 `0,10,14,828`）。
 
@@ -235,13 +235,13 @@ fetch 阶段按标题给每个页面打 `action` 标签，process 阶段据此�
 
 ### 相关环境变量
 
-| 变量 | 含义 | 由谁设置 |
-|---|---|---|
-| `SHARD_INDEX` / `SHARD_TOTAL` | process 当前分片序号 / 总分片数 | matrix job 注入 |
-| `STATE_DELTA_FILE` | 本 job 写 delta 的目标文件 | process / upload 注入 |
-| `STATE_DELTA_DIR` | merge 阶段扫描 delta 的目录 | workflow 级 env |
-| `STRATEGY_INCOMING_DIR` | fetch 写新源码、process 读的目录 | `.env`，默认 `cache/incoming` |
-| `STRATEGY_MANIFEST_FILE` | 清单文件路径 | `.env`，默认 `manifest.json` |
+| 变量                          | 含义                             | 由谁设置                      |
+| ----------------------------- | -------------------------------- | ----------------------------- |
+| `SHARD_INDEX` / `SHARD_TOTAL` | process 当前分片序号 / 总分片数  | matrix job 注入               |
+| `STATE_DELTA_FILE`            | 本 job 写 delta 的目标文件       | process / upload 注入         |
+| `STATE_DELTA_DIR`             | merge 阶段扫描 delta 的目录      | workflow 级 env               |
+| `STRATEGY_INCOMING_DIR`       | fetch 写新源码、process 读的目录 | `.env`，默认 `cache/incoming` |
+| `STRATEGY_MANIFEST_FILE`      | 清单文件路径                     | `.env`，默认 `manifest.json`  |
 
 > dry-run 时 fetch 只枚举与比对、不写 manifest，`process` / `merge` / `upload` 整段跳过，因此 `--dry-run` 不会产生任何提交或 wiki 改动。
 
@@ -291,34 +291,34 @@ Door,Door,
 
 每个页面在 `state.json` 中维护四组指标：
 
-| 字段 | 用途 |
-|---|---|
-| `source.{revid, hash, fetched_at}` | 上次从源 wiki 抓到的版本，用来跳过未变页面 |
-| `target.{title, revid, hash, fetched_at}` | 推送阶段拉到的目标 wiki 现状（用于冲突检测） |
-| `translation.{hash, file, translated_at}` | 仓库里译文文件的内容指纹 |
+| 字段                                                                         | 用途                                                   |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `source.{revid, hash, fetched_at}`                                           | 上次从源 wiki 抓到的版本，用来跳过未变页面             |
+| `target.{title, revid, hash, fetched_at}`                                    | 推送阶段拉到的目标 wiki 现状（用于冲突检测）           |
+| `translation.{hash, file, translated_at}`                                    | 仓库里译文文件的内容指纹                               |
 | `last_published.{target_revid, target_hash, translation_hash, published_at}` | 上次推送成功时，"目标 wiki" 与 "译文文件" 的 hash 快照 |
 
 `cache/source/<title>.wiki` 缓存上次抓到的源 wikitext（提交进仓库），下次重新抓取后做 `unified_diff` 喂给 LLM，结合仓库现有译文一起作为翻译上下文，让模型保留术语与人工润色。
 
 ### 触发翻译的条件
 
-| 情况 | 行为 |
-|---|---|
-| `source.hash` 没变且 `translation.hash` 已存在 | 跳过（除非 `--force`） |
-| `source.hash` 变了 | 用 `cache/source/<title>` 与新源算 diff，连同仓库现有译文一起作为 LLM 输入，整页重译 |
-| 仓库被人改过译文 | `translation.hash` 不变也没事，只要源没变就不重译；下次源更新时会把仓库译文当作 reference |
-| `--force` | 忽略上述判断全量重译 |
+| 情况                                           | 行为                                                                                      |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `source.hash` 没变且 `translation.hash` 已存在 | 跳过（除非 `--force`）                                                                    |
+| `source.hash` 变了                             | 用 `cache/source/<title>` 与新源算 diff，连同仓库现有译文一起作为 LLM 输入，整页重译      |
+| 仓库被人改过译文                               | `translation.hash` 不变也没事，只要源没变就不重译；下次源更新时会把仓库译文当作 reference |
+| `--force`                                      | 忽略上述判断全量重译                                                                      |
 
 ### 推送时的冲突检测
 
 每次推送前先 `action=query` 拉一次目标页面 → 算 hash → 与 `last_published.target_hash` 比对：
 
-| 情况 | 行为 |
-|---|---|
-| 首次推送（无 `last_published`） | 直接推 |
-| 目标 hash == 上次推送时的 hash | 安全推送，覆盖 |
-| 目标 hash != 上次推送时的 hash | **目标 wiki 上有人工修订**，按 `PUBLISH_ON_TARGET_CONFLICT` 决定 |
-| 目标 hash == 当前译文 hash | 跳过（已经一致） |
+| 情况                            | 行为                                                             |
+| ------------------------------- | ---------------------------------------------------------------- |
+| 首次推送（无 `last_published`） | 直接推                                                           |
+| 目标 hash == 上次推送时的 hash  | 安全推送，覆盖                                                   |
+| 目标 hash != 上次推送时的 hash  | **目标 wiki 上有人工修订**，按 `PUBLISH_ON_TARGET_CONFLICT` 决定 |
+| 目标 hash == 当前译文 hash      | 跳过（已经一致）                                                 |
 
 `PUBLISH_ON_TARGET_CONFLICT` 取值：
 
@@ -358,13 +358,13 @@ dry-run 时会以 `[pending diff]` 展示规划：
 
 `TRANSLATOR_BASE_URL` 兼容 OpenAI Chat Completions 协议即可：
 
-| 服务商 | TRANSLATOR_BASE_URL | TRANSLATOR_MODEL 示例 |
-|---|---|---|
-| OpenAI | `https://api.openai.com/v1` | `gpt-luna` |
-| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-flash` |
-| 通义千问（DashScope 兼容模式） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-flash` |
-| 智谱 BigModel | `https://open.bigmodel.cn/api/paas/v4` | `glm-flash` |
-| 火山方舟 | `https://ark.cn-beijing.volces.com/api/v3` | `doubao-seed-lite` |
+| 服务商                         | TRANSLATOR_BASE_URL                                 | TRANSLATOR_MODEL 示例 |
+| ------------------------------ | --------------------------------------------------- | --------------------- |
+| OpenAI                         | `https://api.openai.com/v1`                         | `gpt-luna`            |
+| DeepSeek                       | `https://api.deepseek.com/v1`                       | `deepseek-flash`      |
+| 通义千问（DashScope 兼容模式） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-flash`          |
+| 智谱 BigModel                  | `https://open.bigmodel.cn/api/paas/v4`              | `glm-flash`           |
+| 火山方舟                       | `https://ark.cn-beijing.volces.com/api/v3`          | `doubao-seed-lite`    |
 
 ## 开发
 

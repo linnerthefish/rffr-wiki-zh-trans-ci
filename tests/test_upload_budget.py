@@ -1,4 +1,5 @@
 """upload 软时间预算：用尽时保存进度并正常退出，而不是被 CI 硬杀丢掉进度。"""
+
 from __future__ import annotations
 
 import json
@@ -35,9 +36,7 @@ def cfg(tmp_path: Path) -> AppConfig:
         publish=PublishConfig(
             enabled=True, api_url="http://example.invalid/api.php", sleep_between=0
         ),
-        strategy=StrategyConfig(
-            manifest_file=str(manifest), fetch_target_before_publish=False
-        ),
+        strategy=StrategyConfig(manifest_file=str(manifest), fetch_target_before_publish=False),
     )
 
 

@@ -1,6 +1,7 @@
 """跨批次改名回填：build_rename_map 必须读 state 的完整历史台账，不能只看当次
 manifest。这是"受损文件链接从 15 涨到 110"那次回归的根因，端到端验证修复。
 """
+
 from __future__ import annotations
 
 import json

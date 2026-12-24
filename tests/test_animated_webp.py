@@ -1,6 +1,7 @@
 """动态 webp -> gif 转码：Fandom 缩略图服务不支持动画 webp，实测 1528 个 webp
 里 242 个（15.8%）缩略图生成失败，全部是动图。转回 GIF 是唯一稳定支持的路径。
 """
+
 from __future__ import annotations
 
 from io import BytesIO

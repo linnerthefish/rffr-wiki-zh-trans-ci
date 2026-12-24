@@ -1,4 +1,5 @@
 """分块上传与系统消息识别测试。"""
+
 from __future__ import annotations
 
 from unittest.mock import MagicMock
@@ -167,9 +168,7 @@ def test_resolve_collisions_is_order_independent():
     b = [_file_item("D140.png", "D140.webp"), _file_item("D140.gif", "D140.webp")]
     resolve_upload_collisions(a, {})
     resolve_upload_collisions(b, {})
-    assert {i["name"]: i["upload_name"] for i in a} == {
-        i["name"]: i["upload_name"] for i in b
-    }
+    assert {i["name"]: i["upload_name"] for i in a} == {i["name"]: i["upload_name"] for i in b}
 
 
 def test_resolve_collisions_no_conflict_leaves_names_untouched():
@@ -314,16 +313,12 @@ def test_upload_chunked_iterates_chunks(fake_publisher: FandomPublisher):
             new_offset = offset + len(files["chunk"][1])
             result = "Continue" if new_offset < size else "Success"
             resp = MagicMock()
-            resp.json.return_value = {
-                "upload": {"result": result, "filekey": "fake-filekey-1"}
-            }
+            resp.json.return_value = {"upload": {"result": result, "filekey": "fake-filekey-1"}}
             resp.raise_for_status = MagicMock()
             return resp
         # commit 阶段
         resp = MagicMock()
-        resp.json.return_value = {
-            "upload": {"result": "Success", "filename": data.get("filename")}
-        }
+        resp.json.return_value = {"upload": {"result": "Success", "filename": data.get("filename")}}
         resp.raise_for_status = MagicMock()
         return resp
 
@@ -374,9 +369,7 @@ def test_upload_chunked_commit_typed_error(fake_publisher: FandomPublisher):
         resp = MagicMock()
         resp.raise_for_status = MagicMock()
         if data.get("stash") == "1":
-            resp.json.return_value = {
-                "upload": {"result": "Success", "filekey": "fake"}
-            }
+            resp.json.return_value = {"upload": {"result": "Success", "filekey": "fake"}}
         else:
             resp.json.return_value = {
                 "error": {

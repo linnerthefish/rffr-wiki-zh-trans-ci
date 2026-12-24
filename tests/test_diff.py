@@ -1,4 +1,5 @@
 """diff 工具测试。"""
+
 from __future__ import annotations
 
 from wiki_translate.diff import has_changes, unified_diff

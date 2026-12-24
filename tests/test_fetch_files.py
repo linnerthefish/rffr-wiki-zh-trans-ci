@@ -1,4 +1,5 @@
 """fetch 阶段的文件同步：上传名稳定性与下载字节漂移检测。"""
+
 from __future__ import annotations
 
 import pytest
@@ -93,9 +94,7 @@ def test_force_rerun_keeps_prior_name_when_source_unchanged(monkeypatch, cfg):
         }
     }
     # 这次下回来是原始 gif（嗅探结果与上次不同），但源 sha1 没变
-    items = _run(
-        monkeypatch, cfg, src_items=_src(sha1="aaa"), blob=GIF, state=state, force=True
-    )
+    items = _run(monkeypatch, cfg, src_items=_src(sha1="aaa"), blob=GIF, state=state, force=True)
     assert items[0]["upload_name"] == "D140.webp", "应沿用既有名字，不能跟着嗅探漂"
 
 
@@ -168,17 +167,13 @@ def test_force_rerun_still_locks_static_webp_name(monkeypatch, cfg):
             }
         }
     }
-    items = _run(
-        monkeypatch, cfg, src_items=_src(sha1="aaa"), blob=GIF, state=state, force=True
-    )
+    items = _run(monkeypatch, cfg, src_items=_src(sha1="aaa"), blob=GIF, state=state, force=True)
     assert items[0]["upload_name"] == "D140.webp", "非转码场景应保持原有稳定性行为"
 
 
 def test_unchanged_and_uploaded_is_skipped_entirely(monkeypatch, cfg):
     state = {
-        "files": {
-            "File:D140.gif": {"sha1": "aaa", "uploaded": True, "uploaded_as": "D140.webp"}
-        }
+        "files": {"File:D140.gif": {"sha1": "aaa", "uploaded": True, "uploaded_as": "D140.webp"}}
     }
     items = _run(monkeypatch, cfg, src_items=_src(sha1="aaa"), blob=WEBP, state=state)
     assert items == []

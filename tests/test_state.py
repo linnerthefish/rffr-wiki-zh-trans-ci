@@ -1,4 +1,5 @@
 """state.json schema v2 与 v1→v2 迁移测试。"""
+
 from __future__ import annotations
 
 import json

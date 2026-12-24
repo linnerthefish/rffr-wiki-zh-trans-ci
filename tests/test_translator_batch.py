@@ -1,4 +1,5 @@
 """批量分段翻译：分批策略、响应解析、跑偏回退。"""
+
 from __future__ import annotations
 
 import pytest
@@ -76,9 +77,12 @@ def test_batch_segments_single_batch_when_all_fit():
 
 
 def test_translate_segments_empty_returns_empty():
-    assert _make().translate_segments(
-        source_lang="en", target_lang="zh", segments=[], full_new_source="x"
-    ) == []
+    assert (
+        _make().translate_segments(
+            source_lang="en", target_lang="zh", segments=[], full_new_source="x"
+        )
+        == []
+    )
 
 
 def test_translate_segments_batches_one_call_per_batch(monkeypatch):

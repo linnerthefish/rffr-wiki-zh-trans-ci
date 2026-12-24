@@ -1,4 +1,5 @@
 """utils 工具函数测试。"""
+
 from __future__ import annotations
 
 from wiki_translate.utils import safe_filename, split_chunks, strip_code_fence
@@ -40,6 +41,6 @@ def test_strip_code_fence_no_fence():
 def test_safe_filename():
     assert safe_filename("A-258 (IR)") == "A-258 (IR)"
     assert safe_filename("Some/Path") == "Some_Path"
-    assert safe_filename('bad<name>?').startswith("bad")
-    assert "<" not in safe_filename('bad<name>?')
-    assert ">" not in safe_filename('bad<name>?')
+    assert safe_filename("bad<name>?").startswith("bad")
+    assert "<" not in safe_filename("bad<name>?")
+    assert ">" not in safe_filename("bad<name>?")

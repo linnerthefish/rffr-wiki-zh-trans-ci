@@ -1,4 +1,5 @@
 """manifest 清单：分类 / 分片 / 加载保存 测试。"""
+
 from __future__ import annotations
 
 from pathlib import Path

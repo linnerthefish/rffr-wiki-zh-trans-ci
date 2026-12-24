@@ -110,7 +110,7 @@ def _build_user_prompt(
     if source_diff:
         # 只发 diff，不发旧源码全文：diff 自带上下文行、已包含变化处的旧内容，而未变部分
         # 与下面的新源码逐字相同。实测旧源码占 prompt 约三分之一，却不提供任何新信息。
-        parts.append("## 源文 diff（unified format）\n" f"```diff\n{source_diff}\n```")
+        parts.append(f"## 源文 diff（unified format）\n```diff\n{source_diff}\n```")
     if target_local and target_diff:
         parts.append(
             "## 目标 wiki 当前内容（注意：包含人工修订，需尽量保留）\n"

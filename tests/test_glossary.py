@@ -1,4 +1,5 @@
 """术语表测试。"""
+
 from __future__ import annotations
 
 from pathlib import Path
